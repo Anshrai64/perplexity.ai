@@ -1,11 +1,9 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
-
 import { User } from '@supabase/supabase-js'
 import { Link2, LogOut, Palette } from 'lucide-react'
 
-import { createClient } from '@/lib/supabase/client'
+import { logout } from '@/lib/auth/actions'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
@@ -29,7 +27,6 @@ interface UserMenuProps {
 }
 
 export default function UserMenu({ user }: UserMenuProps) {
-  const router = useRouter()
   const userName =
     user.user_metadata?.full_name || user.user_metadata?.name || 'User'
   const avatarUrl =
@@ -47,13 +44,6 @@ export default function UserMenu({ user }: UserMenuProps) {
       return email.split('@')[0].substring(0, 2).toUpperCase()
     }
     return 'U'
-  }
-
-  const handleLogout = async () => {
-    const supabase = createClient()
-    await supabase.auth.signOut()
-    router.push('/')
-    router.refresh()
   }
 
   return (
@@ -97,7 +87,7 @@ export default function UserMenu({ user }: UserMenuProps) {
           </DropdownMenuSubContent>
         </DropdownMenuSub>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleLogout}>
+        <DropdownMenuItem onClick={() => logout()}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Logout</span>
         </DropdownMenuItem>
